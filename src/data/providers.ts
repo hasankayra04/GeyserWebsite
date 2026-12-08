@@ -72,6 +72,10 @@ const customInstallLocations = {
     settings_tab_bedrock_crossplay: translate({
         id: 'providers.config.templates.install_location.settings_tab_bedrock_crossplay',
         message: "In the Settings tab of the server panel, turn on 'Bedrock crossplay' and restart the server."
+    }),
+    crossplay_tab: translate({
+        id: 'providers.config.templates.install_location.crossplay_tab',
+        message: "In the Crossplay tab of the server panel, click 'Enable crossplay' and restart the server."
     })
 }
 
@@ -192,6 +196,10 @@ export const providersData: HostingProvider[] = [
             info: translate({
                 id: 'providers.provider.aternos.info',
                 message: "Aternos automatically installs the latest version of Geyser and Floodgate, but does not auto update it. To update, reinstall the plugin (no need to uninstall Geyser/deleting the plugin files)."
+            }),
+            warn: translate({
+                id: 'providers.provider.aternos.warn',
+                message: "You *must* use port 19132 when connecting on bedrock, using your server's port no longer works after the NetherNet update."
             })
         },
         proxies_unsupported: true
@@ -380,7 +388,13 @@ export const providersData: HostingProvider[] = [
         },
         install: customInstallLocations.plugin_list,
         // Same setup as Aternos: NetherNet runs on 19132 for all servers
-        config: { preconfigured: true, port: 19132 }
+        config: { preconfigured: true, port: 19132 },
+        notices: {
+            warn: translate({
+                id: 'providers.provider.exaroton.warn',
+                message: "You *must* use port 19132 when connecting on bedrock, using your server's port no longer works after the NetherNet update."
+            })
+        }
     },
     {
         name: 'ExtraVM',
@@ -853,6 +867,25 @@ export const providersData: HostingProvider[] = [
         },
         install: customInstallLocations.enable_bedrock_crossplay_option,
         config: { preconfigured: true, port: 19132 }
+    },
+    {
+        name: 'Play Your Way',
+        url: 'https://playyourway.com.au/',
+        updated: '2026-11-29',
+        links: {
+            article: 'https://playyourway.com.au/help/how-to-let-bedrock-players-join-java',
+            support: 'https://playyourway.com.au/contact',
+            discord: 'https://discord.gg/cK3dPsNDYk'
+        },
+        install: customInstallLocations.crossplay_tab,
+        config: { preconfigured: true, port: ports.fromHost },
+        notices: {
+            info: translate({
+                id: 'providers.provider.play_your_way.info',
+                message: "Crossplay needs a plan with at least 2 GB of memory."
+            })
+        },
+        proxies_unsupported: true
     },
     {
         name: 'PUBCS',
