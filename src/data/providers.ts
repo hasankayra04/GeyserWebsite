@@ -484,6 +484,21 @@ export const providersData: HostingProvider[] = [
         config: { udp: ports.newPort, confirmed: false }
     },
     {
+        name: 'FreaksMC',
+        url: 'https://freaksmc.com/',
+        updated: '2026-12-26',
+        links: {
+            article: 'https://freaksmc.com/blog/set-up-geyser-crossplay',
+            discord: 'https://discord.gg/mpEBKqGbuS'
+        },
+        install: translate({
+            id: 'providers.provider.freaksmc.install',
+            message: "Open the Bedrock tab on your server's page in the panel and click 'Add Bedrock crossplay'."
+        }),
+        config: { preconfigured: true, port: ports.fromHost },
+        notices: { info: onlyServesRegion('the US and Canada') }
+    },
+    {
         name: 'FreeMcServer.net',
         url: 'https://freemcserver.net',
         updated: '2025-12-14',
@@ -648,11 +663,18 @@ export const providersData: HostingProvider[] = [
     {
         name: 'MC-HOST24.de',
         url: 'https://mc-host24.de/',
-        updated: '2024-12-23',
+        links: {
+            article: 'https://docs.mc-host24.de/docs/minecraft-server/bedrock-spieler',
+            discord: 'https://discord.mc-host24.de/'
+        },
+        updated: '2026-12-15',
         config: {
-            udp: ports.newPort,
-            confirmed: false,
-            notes: [javaAddressInstruction]
+            udp: {
+                obtain: translate({
+                    id: 'providers.provider.mc-host24.port',
+                    message: "Open an additional port in the 'My Servers' tab of the main panel under 'MANAGE PORTS' (https://mc-host24.de/myservers#gameserver). All opened ports support UDP and TCP."
+                    })
+                }
         }
     },
     {
