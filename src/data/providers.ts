@@ -116,6 +116,25 @@ export const providersData: HostingProvider[] = [
         config: { udp: ports.assign }
     },
     {
+        name: 'AnkSOFT',
+        url: 'https://www.anksoft.net/',
+        updated: '2026-12-30',
+        links: {
+            article: 'https://www.anksoft.net/blog/minecraft-sunucu-kiralama-java-ve-bedrock-sunucu-birlestirme-geysermc-floodgate-kurulumu',
+            support: 'https://www.anksoft.net/ticket',
+            discord: 'https://discord.gg/kGwcKQKYXa'
+        },
+        config: {
+            udp: ports.assign,
+            notes: [
+                translate({
+                    id: 'providers.provider.anksoft.config.other',
+                    message: "Ports are added in the Network tab of the AnkSOFT game panel with 'Create Allocation'. If your plan does not include an additional port, contact AnkSOFT support to get one."
+                })
+            ]
+        }
+    },
+    {
         name: 'Anvil-MC',
         url: 'https://anvil-mc.com/',
         updated: '2026-10-20',
@@ -217,6 +236,20 @@ export const providersData: HostingProvider[] = [
             message: "Select GeyserMC in the Variants tab. This reinstalls the server with Paper and Geyser."
         }),
         config: { udp: ports.newPort, confirmed: false }
+    },
+    {
+        name: 'BagueToast',
+        url: 'https://baguetoast.com/games/minecraft',
+        updated: '2026-12-29',
+        links: {
+            article: 'https://wiki.baguetoast.com/guides-jeux/minecraft/#crossplay--jouer-avec-des-consoles-et-mobiles',
+            discord: 'https://discord.gg/xjgyqr3hKw'
+        },
+        install: translate({
+            id: 'providers.provider.baguetoast.install',
+            message: "Choose the 'Java + Bedrock (crossplay)' edition when ordering your server, or select it later on the 'Changer de jeu ou de version' page of the panel."
+        }),
+        config: { preconfigured: true, port: ports.fromHost }
     },
     {
         name: 'BedrockHost',
@@ -546,6 +579,18 @@ export const providersData: HostingProvider[] = [
             confirmed: false,
             notes: [javaAddressInstruction]
         }
+    },
+    {
+        name: 'HaskHosting',
+        url: 'https://haskhosting.com.br/en/',
+        updated: '2026-12-30',
+        links: {
+            article: 'https://haskhosting.com.br/en/guides/bedrock-players/',
+            support: 'https://cliente.haskhosting.com.br/submitticket.php',
+            discord: 'https://discord.haskhosting.com.br/'
+        },
+        install: customInstallLocations.plugin_list,
+        config: { udp: ports.askHost }
     },
     {
         name: 'Hicoria',
